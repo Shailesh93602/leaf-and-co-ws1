@@ -96,18 +96,20 @@ function setupCheckout() {
   }
   document.getElementById("checkout-form").addEventListener("submit", (e) => {
     e.preventDefault();
-    const fields = { name: "Enter your full name", email: "Enter your email", address: "Enter your address" };
+    const fields = { name: "Enter your full name", email: "Enter your email", phone: "Enter your phone number", address: "Enter your address" };
     let ok = true;
     for (const [id, message] of Object.entries(fields)) {
       const value = document.getElementById(id).value.trim();
       let error = value ? "" : message;
       if (id === "email" && value && !(value.includes("@") && value.includes("."))) error = "Enter a valid email";
+      if (id === "phone" && value && !/^\d{10}$/.test(value)) error = "Phone number must be 10 digits";
       document.getElementById(id + "-error").textContent = error;
       if (error) ok = false;
     }
     if (!ok) return;
     const order = {
       number: String(Math.floor(100000 + Math.random() * 900000)),
+      phone: document.getElementById("phone").value.trim(),
       items: getCart(),
       total: cartTotal()
     };
@@ -124,6 +126,7 @@ function renderConfirmation() {
     return;
   }
   document.getElementById("order-number").textContent = order.number;
+  document.getElementById("order-phone").textContent = "Phone: " + order.phone;
   document.getElementById("order-items").innerHTML = order.items
     .map((i) => "<li>" + i.name + " x " + i.qty + " - " + money(i.price * i.qty) + "</li>")
     .join("");
