@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout - Leaf &amp; Co</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="checkout">
+<nav class="nav"><a href="index.html" class="brand">Leaf &amp; Co</a><div class="links"><a href="index.html" id="shop-link">Shop</a><a href="cart.html" id="cart-link">Cart (<span id="cart-count" class="badge">0</span>)</a></div></nav>
+<main>
+<h1>Checkout</h1>
+<form id="checkout-form" novalidate>
+<label for="name">Full name</label>
+<input id="name" type="text">
+<p class="error" id="name-error"></p>
+<label for="email">Email</label>
+<input id="email" type="text">
+<p class="error" id="email-error"></p>
+<label for="address">Address</label>
+<input id="address" type="text">
+<p class="error" id="address-error"></p>
+<button type="submit" id="place-order">Place order</button>
+</form>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
